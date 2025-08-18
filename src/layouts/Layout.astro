@@ -1,0 +1,33 @@
+---
+// src/layouts/Layout.astro
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+// This interface defines the props that can be passed to the layout.
+// Every page using this layout must provide a 'title'.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Panchasara - A creative marketplace for home bakers and artisans in Kochi." />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-gray-50 text-pancha-dark font-sans">
+    <Navbar />
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- The <slot /> is where the content from your other pages will be injected. -->
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

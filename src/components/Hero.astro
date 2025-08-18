@@ -1,0 +1,92 @@
+---
+// src/components/Hero.astro
+// No script needed for this component
+---
+<!-- The outer container now has a background image and an animation class -->
+<section 
+  class="relative text-center py-24 md:py-32 px-4 rounded-lg overflow-hidden bg-cover bg-center animate-bg-pan" 
+  style="background-image: url('https://images.pexels.com/photos/1721934/pexels-photo-1721934.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"
+>
+  <!-- This is a semi-transparent overlay to make the text readable -->
+  <div class="absolute inset-0 bg-pancha-dark bg-opacity-40"></div>
+
+  <!-- Floating Animated Icons for larger screens -->
+  <div class="absolute inset-0 overflow-hidden hidden md:block">
+    <!-- Cupcake Icon -->
+    <svg class="absolute -left-4 top-1/4 w-16 h-16 text-pancha-pink/20 animate-float" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10V8a2 2 0 0 0-2-2h-1-1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1 1a2 2 0 0 0 2-2Z"/><path d="M12 10v12"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M20 12c0 4.4-3.6 8-8 8s-8-3.6-8-8 3.6-8 8-8c1.5 0 2.9.4 4.1 1.1"/><path d="m18 6 1-1"/><path d="m13 2-1 1"/></svg>
+    <!-- Paintbrush Icon -->
+    <svg class="absolute -right-5 bottom-1/4 w-20 h-20 text-pancha-mint/20 animate-float animation-delay-3000" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5a2.5 2.5 0 0 1 5 0"/><path d="M12 6v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V6h4Z"/><path d="M12 6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2Z"/></svg>
+  </div>
+
+  <!-- The content is now relative to the container so it sits on top of the overlay -->
+  <div class="relative max-w-3xl mx-auto" id="hero-content">
+    <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg animate-fade-in-up">
+      Artisans of Kochi, United.
+    </h1>
+    <p class="text-lg md:text-xl text-white/90 mb-8 drop-shadow-md animate-fade-in-up animation-delay-300">
+      Discover unique sweets, savories, and crafts, all made with love.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a 
+          href="#vendors" 
+          class="w-full sm:w-auto inline-block bg-pancha-pink text-pancha-dark font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300 ease-in-out animate-fade-in-up animation-delay-600"
+        >
+          Explore the Marketplace
+        </a>
+    </div>
+     <div class="mt-8 animate-fade-in-up animation-delay-900">
+        <a href="/register" class="text-white/80 hover:text-white underline text-sm transition-colors">
+            Are you a creator? Join Panchasara
+        </a>
+    </div>
+  </div>
+</section>
+
+<!-- 
+  This style block contains all the animations needed for the hero component.
+  Astro will process this and add it to your site's global stylesheet.
+-->
+<style is:global>
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up { animation: fade-in-up 0.8s both; }
+
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  /* This animation creates a slow pan effect on the background image */
+  @keyframes bg-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-bg-pan {
+    background-size: 150% 150%;
+    animation: bg-pan 20s linear infinite;
+  }
+
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-600 { animation-delay: 0.6s; }
+  .animation-delay-900 { animation-delay: 0.9s; }
+  .animation-delay-3000 { animation-delay: 3s; }
+</style>
+<style is:global>
+  /* Custom styles for the hero section */
+  .bg-pancha-cream {
+    background-color: #fdf6e3; /* Light cream color */
+  }
+  .text-pancha-dark {
+    color: #333; /* Dark text color */
+  }
+  .text-pancha-pink {
+    color: #ff6b81; /* Soft pink color */
+  }
+  .text-pancha-mint {
+    color: #2ecc71; /* Mint green color */
+  }

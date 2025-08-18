@@ -1,0 +1,99 @@
+---
+// src/components/Navbar.astro
+---
+<header class="bg-white/90 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-200/80">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      
+      <!-- Logo / App Name -->
+      <div class="flex-shrink-0">
+        <a href="/" class="text-2xl font-bold text-pancha-dark hover:text-pancha-pink transition-colors">
+          Panchasara ✨
+        </a>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="/#vendors" class="text-gray-600 hover:text-pancha-dark font-medium transition-colors relative group">
+          <span>Browse Vendors</span>
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-pancha-pink group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="/about" class="text-gray-600 hover:text-pancha-dark font-medium transition-colors relative group">
+          <span>About Us</span>
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-pancha-pink group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </div>
+
+      <!-- Desktop Call to Action Button -->
+      <div class="hidden md:flex items-center">
+        <a href="/login" class="bg-pancha-dark text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-pancha-pink hover:text-pancha-dark shadow-sm hover:shadow-lg transition-all duration-300">
+          Vendor Login
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden flex items-center">
+        <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-600 hover:text-pancha-dark hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-pancha-pink">
+          <span class="sr-only">Open main menu</span>
+          <!-- Hamburger Icon -->
+          <svg id="hamburger-icon" class="h-6 w-6 block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+          <!-- Close Icon (hidden by default) -->
+           <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu (hidden by default) -->
+  <div id="mobile-menu" class="md:hidden hidden">
+    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <a href="/#vendors" class="text-gray-600 hover:bg-gray-100 hover:text-pancha-dark block px-3 py-2 rounded-md text-base font-medium">Browse Vendors</a>
+      <a href="/about" class="text-gray-600 hover:bg-gray-100 hover:text-pancha-dark block px-3 py-2 rounded-md text-base font-medium">About Us</a>
+      <a href="/login" class="text-gray-600 hover:bg-gray-100 hover:text-pancha-dark block px-3 py-2 rounded-md text-base font-medium">Vendor Login</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  // JavaScript to toggle the mobile menu
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  // This check prevents the "possibly 'null'" error.
+  // It ensures the code only runs if all the necessary elements are found on the page.
+  if (menuButton && mobileMenu && hamburgerIcon && closeIcon) {
+    menuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+  }
+</script>
+<style is:global>
+  /* Global styles for the Navbar */
+  header {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .bg-pancha-dark {
+    background-color: #2c3e50; /* Example dark color */
+  }
+  
+  .bg-pancha-pink {
+    background-color: #e74c3c; /* Example pink color */
+  }
+  
+  .text-pancha-dark {
+    color: #2c3e50; /* Example dark text color */
+  }
+  
+  .text-pancha-pink {
+    color: #e74c3c; /* Example pink text color */
+  }

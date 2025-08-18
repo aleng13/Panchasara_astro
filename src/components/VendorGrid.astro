@@ -1,0 +1,28 @@
+---
+// src/components/VendorGrid.astro
+import VendorCard from './VendorCard.astro';
+
+// --- Mock Vendor Data ---
+// This data structure now matches the Props in VendorCard.astro
+// In the future, this will come from your Supabase database.
+const vendors = [
+  { name: "Amina's Bakes", logo: "https://placehold.co/100x100/FFD1DC/4A4A4A?text=A", bio: "Custom cakes and desserts made with love.", tags: ["Cakes", "Desserts"], slug: "aminas-bakes", isNew: true },
+  { name: "The Brownie Point", logo: "https://placehold.co/100x100/FFF8E1/4A4A4A?text=B", bio: "Gooey, fudgy brownies for every occasion.", tags: ["Brownies", "Gifts"], slug: "the-brownie-point", isNew: false },
+  { name: "Cookie Corner", logo: "https://placehold.co/100x100/C1FCD3/4A4A4A?text=C", bio: "Freshly baked cookies, delivered to your door.", tags: ["Cookies", "Vegan"], slug: "cookie-corner", isNew: false },
+  { name: "Sweets by Sara", logo: "https://placehold.co/100x100/FFFACD/4A4A4A?text=S", bio: "Traditional Indian sweets with a modern twist.", tags: ["Indian Sweets"], slug: "sweets-by-sara", isNew: false },
+  { name: "Kochi Cupcakery", logo: "https://placehold.co/100x100/FFD1DC/4A4A4A?text=K", bio: "Cupcakes for parties, events, and sweet cravings.", tags: ["Cupcakes", "Party"], slug: "kochi-cupcakery", isNew: true },
+  { name: "Bread & Beyond", logo: "https://placehold.co/100x100/FFF8E1/4A4A4A?text=B", bio: "Artisanal bread, from sourdough to brioche.", tags: ["Bread", "Sourdough"], slug: "bread-and-beyond", isNew: false }
+];
+---
+<section id="vendors" class="py-12">
+  <h2 class="text-3xl font-bold text-center text-pancha-dark mb-12">
+    Our Talented Vendors
+  </h2>
+  
+  <!-- This grid is responsive: 1 col on mobile, 2 on tablets, 3 on desktops -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {vendors.map(vendor => (
+      <VendorCard vendor={vendor} />
+    ))}
+  </div>
+</section>

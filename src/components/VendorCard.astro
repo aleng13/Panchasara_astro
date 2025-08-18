@@ -1,0 +1,58 @@
+---
+// src/components/VendorCard.astro
+
+// Defines the shape of the data the card expects.
+// This makes your code safer and easier to work with.
+export interface Props {
+  vendor: {
+    name: string;
+    logo: string;
+    bio: string;
+    tags: string[];
+    slug: string;
+    isNew?: boolean; // The '?' makes this property optional
+  }
+}
+
+const { vendor } = Astro.props;
+---
+
+<!-- The entire card is a link to the vendor's page -->
+<a href={`/vendor/${vendor.slug}`} class="group block bg-white rounded-xl shadow-soft p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-2 relative">
+  
+  <!-- "New!" badge, only shows if vendor.isNew is true -->
+  {vendor.isNew && (
+    <div class="absolute top-0 right-0 -mt-3 -mr-3 bg-pancha-pink text-pancha-dark text-xs font-bold uppercase px-3 py-1 rounded-full shadow-md">
+      New!
+    </div>
+  )}
+
+  <!-- Top section with logo and name -->
+  <div class="flex items-center space-x-6 mb-4">
+    <img 
+      src={vendor.logo} 
+      alt={`${vendor.name} logo`} 
+      class="h-20 w-20 rounded-full object-cover border-4 border-pancha-cream group-hover:border-pancha-pink transition-colors"
+    />
+    <div>
+      <h3 class="text-2xl font-bold text-pancha-dark">{vendor.name}</h3>
+    </div>
+  </div>
+
+  <!-- Vendor bio/description -->
+  <p class="text-pancha-dark/80 mb-4 min-h-[40px]">{vendor.bio}</p>
+
+  <!-- Tags section -->
+  <div class="flex flex-wrap gap-2">
+    {vendor.tags.map(tag => (
+      <span class="bg-pancha-mint/60 text-pancha-dark text-xs font-semibold px-3 py-1 rounded-full">
+        {tag}
+      </span>
+    ))}
+  </div>
+</a>
+<style is:global>
+  /* This style block contains global styles for the VendorCard component */
+  .group:hover .bg-pancha-mint {
+    background-color: rgba(152, 251, 152, 0.8); /* Lighter mint on hover */
+  }
