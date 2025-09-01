@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { StoreBuilder } from '@/components/StoreBuilder';
+import { Providers } from '@/components/Providers';
+
+const title = 'Store Builder - Panchasara';
+---
+
+<Layout title={title}>
+  <main class="w-full">
+    <Providers client:load>
+      <StoreBuilder client:load />
+    </Providers>
+  </main>
+</Layout>

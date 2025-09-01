@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Homepage } from './Homepage';
+import { Providers } from '@/components/Providers';
+
+const title = 'Panchasara - Home Bakers & Artisans Marketplace';
+---
+
+<Layout title={title}>
+  <Providers client:load>
+    <Homepage client:load />
+  </Providers>
+</Layout>
