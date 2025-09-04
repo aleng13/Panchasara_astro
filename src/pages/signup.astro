@@ -1,0 +1,10 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import SignupPage from '../components/SignupPage.tsx';
+---
+
+<AuthLayout title="Sign Up - Panchasara">
+  <main class="flex items-center justify-center min-h-screen">
+    <SignupPage client:load />
+  </main>
+</AuthLayout>

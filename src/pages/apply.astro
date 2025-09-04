@@ -1,0 +1,10 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import VendorApplyForm from '../components/VendorApplyForm.tsx';
+---
+
+<AuthLayout title="Apply to be a Vendor - Panchasara">
+  <main class="flex flex-col items-center justify-center min-h-screen bg-[hsl(32,25%,97%)]">
+    <VendorApplyForm client:load />
+  </main>
+</AuthLayout>

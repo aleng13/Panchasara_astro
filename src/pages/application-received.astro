@@ -1,0 +1,24 @@
+---
+import AuthLayout from '../layouts/AuthLayout.astro';
+import { Icon } from 'astro-icon/components';
+---
+
+<AuthLayout title="Application Received - Panchasara">
+  <main class="flex items-center justify-center min-h-screen bg-background">
+    <div class="text-center bg-card p-10 md:p-16 rounded-2xl shadow-warm max-w-lg mx-4">
+      <Icon name="heroicons:check-badge-20-solid" class="w-20 h-20 mx-auto text-palm-green mb-6" />
+      
+      <h1 class="font-display text-4xl font-bold mb-4 text-foreground">
+        Application Received!
+      </h1>
+      
+      <p class="text-muted-foreground text-lg mb-8">
+        Thank you for your interest in joining Panchasara. Our team will carefully review your application and contact you via email within the next 2-3 business days.
+      </p>
+      
+      <a href="/" class="inline-block bg-primary text-primary-foreground font-bold py-3 px-8 rounded-xl text-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 shadow-warm hover:shadow-glow">
+        Back to Homepage
+      </a>
+    </div>
+  </main>
+</AuthLayout>

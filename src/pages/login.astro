@@ -1,0 +1,11 @@
+---
+// We now import the simpler AuthLayout for a focused login experience.
+import AuthLayout from '../layouts/AuthLayout.astro';
+import LoginPage from '../components/LoginPage.tsx';
+---
+
+<AuthLayout title="Login - Panchasara">
+  <main class="flex items-center justify-center min-h-screen">
+    <LoginPage client:load />
+  </main>
+</AuthLayout>

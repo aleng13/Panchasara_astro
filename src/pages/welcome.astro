@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Welcome to Panchasara';
+---
+
+<Layout title={title}>
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="/videos/welcome-video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="flex flex-col items-center justify-center h-screen text-center text-white bg-gradient-to-t from-black/70 via-black/40 to-black/20 p-4">
+      <h1 class="font-poppins text-5xl md:text-7xl font-bold mb-4" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.7);">
+        Welcome to <span style="color: #FFB6B9;">Panchasara</span>
+      </h1>
+
+      <p class="font-inter text-lg md:text-xl max-w-2xl mb-8 text-gray-200" style="text-shadow: 1px 1px 6px rgba(0,0,0,0.7);">
+        Your marketplace for authentic bakes and handcrafted goods from Kerala's finest artisans.
+      </p>
+
+      <a href="/home" 
+         class="font-inter px-8 py-4 rounded-lg font-semibold hover:scale-105 transform transition-all duration-300 shadow-xl focus:outline-none focus:ring-2 focus:ring-opacity-75"
+         style="background-color: #F8E6D3; color: #7C5539; border: 1px solid #7C5539; --tw-ring-color: #7C5539;">
+        Explore The Marketplace
+      </a>
+    </div>
+
+    <style>
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+    </style>
+</Layout>

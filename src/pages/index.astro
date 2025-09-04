@@ -1,76 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Panchasara</title>
-    <!-- Tailwind CSS for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        /* The bg-video class ensures the video covers the entire screen.
-          'object-fit: cover' makes the video fill the space without stretching,
-          which can cause some cropping on the top/bottom or sides depending on
-          the screen's aspect ratio. This is normal for full-screen video backgrounds.
-        */
-        .bg-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw; /* Use viewport width */
-            height: 100vh; /* Use viewport height */
-            object-fit: cover;
-            z-index: -1;
-        }
+---
+import Layout from '../layouts/Layout.astro';
 
-        .font-poppins {
-            font-family: 'Poppins', sans-serif;
-        }
-        .font-inter {
-            font-family: 'Inter', sans-serif;
-        }
-    </style>
-</head>
-<body class="bg-black">
+const title = 'Welcome to Panchasara';
+---
 
+<Layout title={title}>
     <video class="bg-video" autoplay muted loop playsinline>
       <source src="/videos/welcome-video.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>
 
-    <!-- 
-      Content Overlay:
-      - The gradient is now more subtle, going from a 70% black opacity at the bottom
-        to a 20% opacity at the top. This removes the harsh "black portion" feeling
-        and provides a more even, cinematic dimming effect over the video.
-    -->
     <div class="flex flex-col items-center justify-center h-screen text-center text-white bg-gradient-to-t from-black/70 via-black/40 to-black/20 p-4">
-      
-      <!-- 
-        Main Heading:
-        - The 'Mithai Pink' color is now applied directly with an inline style to ensure it appears.
-        - The text shadow is stronger for better contrast and "pop".
-      -->
       <h1 class="font-poppins text-5xl md:text-7xl font-bold mb-4" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.7);">
         Welcome to <span style="color: #FFB6B9;">Panchasara</span>
       </h1>
 
-      <!-- 
-        Subheading:
-        - Added a subtle text shadow here as well for consistency.
-      -->
       <p class="font-inter text-lg md:text-xl max-w-2xl mb-8 text-gray-200" style="text-shadow: 1px 1px 6px rgba(0,0,0,0.7);">
         Your marketplace for authentic bakes and handcrafted goods from Kerala's finest artisans.
       </p>
 
-      <!-- 
-        Call-to-Action Button:
-        - The 'Coconut Sand' background and 'Spice Brown' text colors are now applied directly.
-        - A subtle 'Spice Brown' border has been added to define the button's edges and make it pop.
-      -->
       <a href="/home" 
          class="font-inter px-8 py-4 rounded-lg font-semibold hover:scale-105 transform transition-all duration-300 shadow-xl focus:outline-none focus:ring-2 focus:ring-opacity-75"
          style="background-color: #F8E6D3; color: #7C5539; border: 1px solid #7C5539; --tw-ring-color: #7C5539;">
@@ -78,5 +26,15 @@
       </a>
     </div>
 
-</body>
-</html>
+    <style>
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+    </style>
+</Layout>

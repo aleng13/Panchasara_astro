@@ -1,9 +1,18 @@
-import { Sparkles, Cake, Rocket, Share2, Heart, Star, ChefHat, Smartphone } from "lucide-react";
+import { Navigation } from "@/components/marketplace/Navigation";
+import { PremiumHero } from "@/components/PremiumHero";
+import { TopSellers } from "@/components/TopSellers";
+import { NewArrivals } from "@/components/NewArrivals";
 import { Button } from "@/components/ui/button";
+import { 
+  Sparkles, ChefHat, Smartphone, Share2, 
+  Heart, Star, Cake, Rocket 
+} from 'lucide-react';
+
+// Add images object
 const images = {
-  platformHero: "/public/assets/platform-hero.jpg",
-  testimonialBaker1: "/public/assets/testimonial-baker1.jpg",
-  testimonialBaker2: "/public/assets/testimonial-baker2.jpg",
+  platformHero: '/assets/platform-hero.jpg',
+  testimonialBaker1: '/assets/testimonial-baker1.jpg',
+  testimonialBaker2: '/assets/testimonial-baker2.jpg'
 };
 
 const features = [
@@ -46,7 +55,7 @@ const testimonials = [
 
 export const Homepage = () => {
   const handleGetStarted = () => {
-    window.location.href = '/builder';
+    window.location.href = '/apply';
   };
 
   return (
